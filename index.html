@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Шахматный турнир</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="container header-inner">
+      <div class="brand"><span class="logo" aria-hidden="true">♞</span><div><h1>Шахматный турнир</h1><p>Швейцарская система · учебная версия</p></div></div>
+      <span class="header-label">Турнирная таблица</span>
+    </div>
+  </header>
+  <main class="container">
+    <section class="panel setup" aria-labelledby="setup-title">
+      <div><h2 id="setup-title">Настройки турнира</h2><p class="muted">Укажите количество игроков и туров.</p></div>
+      <form id="setup-form">
+        <label>Игроки<input id="player-count" type="number" min="2" max="64" value="8" required></label>
+        <label>Туры<input id="round-count" type="number" min="1" max="7" value="3" required></label>
+        <button type="submit" id="start">Начать турнир</button>
+      </form>
+      <p id="round-limit" class="muted small"></p>
+    </section>
+    <div id="tournament" hidden>
+      <div class="overview">
+        <div><span class="eyebrow">СОСТОЯНИЕ ТУРНИРА</span><h2 id="status">Тур 1</h2><p id="progress-text" class="muted"></p></div>
+        <div class="actions"><button id="add-player" type="button">+ Добавить игрока</button><button class="secondary" id="undo" type="button">Отменить последний тур</button><button class="secondary" id="reset" type="button">Новый турнир</button></div>
+      </div>
+      <form id="change-rounds-form" class="round-settings">
+        <label>Всего туров<input id="new-round-count" type="number" min="1" max="63" required></label>
+        <button class="secondary" type="submit">Изменить количество туров</button>
+        <p id="change-round-limit" class="muted small"></p>
+      </form>
+      <progress id="progress" value="0" max="3" aria-label="Завершённые туры"></progress>
+      <p id="notice" class="notice" role="status" hidden></p>
+      <p id="join-info" class="muted small join-info" role="status" hidden></p>
+      <div class="layout">
+        <section class="panel" aria-labelledby="standings-title">
+          <div class="section-head"><h2 id="standings-title">Турнирная таблица</h2><span id="standings-round" class="tag"></span></div>
+          <div class="table-scroll"><table><thead><tr><th>Место</th><th>Игрок</th><th>Очки</th><th title="Сумма очков сыгранных соперников, BYE = 0">Бухгольц</th><th title="Очки в личных встречах игроков с одинаковыми очками и Бухгольцем">Личная встреча</th></tr></thead><tbody id="standings"></tbody></table></div>
+          <p class="muted small footnote">Сортировка: очки ↓, Бухгольц ↓, личная встреча ↓, номер игрока ↑. Личная встреча учитывается, если все игроки с одинаковыми очками и Бухгольцем сыграли друг с другом. «—» означает, что коэффициент не применяется. Для BYE вклад в Бухгольц равен 0.</p>
+        </section>
+        <section class="panel" id="round-panel" aria-labelledby="pairings-title">
+          <div class="section-head"><h2 id="pairings-title">Пары тура</h2><span id="result-count" class="tag"></span></div>
+          <form id="results-form">
+            <div class="table-scroll"><table class="pair-table"><thead><tr><th>Доска</th><th>Белые</th><th>Чёрные</th><th>Результат</th></tr></thead><tbody id="pairings"></tbody></table></div>
+            <div class="round-footer"><p class="muted small">Выберите один из трёх результатов: 1–0, ½–½ или 0–1.</p><button id="finish-round" type="submit">Завершить тур</button></div>
+          </form>
+        </section>
+      </div>
+      <section class="panel history" aria-labelledby="history-title"><h2 id="history-title">История туров</h2><div id="history"><p class="muted">Здесь появятся результаты завершённых туров.</p></div></section>
+    </div>
+    <section class="panel rules"><h2>Как это работает</h2><p>Игроки получают номера. В каждом туре программа старается подобрать соперников с близкими очками, не повторять встречи и учитывать цвет фигур. Если игроков нечётное число, один из них получает BYE (1 очко без партии).</p><p class="muted small">Это учебная реализация, а не сертифицированная система жеребьёвки FIDE. Коэффициент Бухгольца считается по упрощённой формуле.</p></section>
+  </main>
+  <footer class="container">Шахматный турнир · учебный проект</footer>
+</body>
+</html>
